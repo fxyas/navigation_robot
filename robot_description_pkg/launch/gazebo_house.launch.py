@@ -1,4 +1,5 @@
 from launch import LaunchDescription
+from launch.actions import AppendEnvironmentVariable
 from launch.actions import IncludeLaunchDescription
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
@@ -55,7 +56,14 @@ def generate_launch_description():
         output='screen'
     )
 
+    # the world uses model://turtlebot3_house, which ships in this package's models/ folder
+    model_path = AppendEnvironmentVariable(
+        'GAZEBO_MODEL_PATH',
+        os.path.join(get_package_share_directory(pkg_name), 'models')
+    )
+
     return LaunchDescription([
+        model_path,
         gazebo,
         rsp_node,
         spawn_entity

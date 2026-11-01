@@ -4,6 +4,8 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+import os
 
 def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
@@ -17,13 +19,6 @@ def generate_launch_description():
         
         # Static transform: map -> odom (Cartographer will publish this)
         # Static transform: odom -> base_link (temporary until proper odometry)
-        Node(
-            package='tf2_ros',
-            executable='static_transform_publisher',
-            name='odom_to_base_link',
-            arguments=['0', '0', '0', '0', '0', '0', 'odom', 'base_link'],
-            parameters=[{'use_sim_time': use_sim_time}]
-        ),
         
         # Cartographer
         Node(
@@ -33,8 +28,8 @@ def generate_launch_description():
             output='screen',
             parameters=[{'use_sim_time': use_sim_time}],
             arguments=[
-                '-configuration_directory', 'src/robot_description_pkg/config',  # Update path
-                '-configuration_basename', 'amr_cartographer.lua'
+                '-configuration_directory', os.path.join(get_package_share_directory('robot_description_pkg'), 'config'),
+                '-configuration_basename', 'amr_cartographer_config.lua'
             ]
         ),
         

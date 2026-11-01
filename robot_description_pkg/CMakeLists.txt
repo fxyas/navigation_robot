@@ -40,6 +40,12 @@ install(
   DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
+# Install SLAM configs
+install(
+  DIRECTORY config
+  DESTINATION share/${PROJECT_NAME}
+)
+
 # Install URDF files
 install(
   DIRECTORY urdf

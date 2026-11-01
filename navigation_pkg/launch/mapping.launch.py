@@ -15,6 +15,7 @@ def generate_launch_description():
         executable='cartographer_node',
         name='mapping_node',
         output='screen',
+        parameters=[{'use_sim_time': True}],
         arguments=['-configuration_directory', config_dir,'-configuration_basename','turtlebot3_lds_2d.lua']
 
         ),
@@ -22,7 +23,8 @@ def generate_launch_description():
         package='cartographer_ros',
         executable='cartographer_occupancy_grid_node',
         name='occupancy_node',
-        output='screen'
+        output='screen',
+        parameters=[{'use_sim_time': True}]
 
         ),
     ])
