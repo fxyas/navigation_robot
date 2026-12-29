@@ -35,6 +35,26 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
+## Verify simulation bring-up
+
+In each new terminal, source the same ROS 2 installation and workspace before running ROS commands:
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/nav_ws/install/setup.bash
+```
+
+With Gazebo running and the robot spawned, check the sensor and odometry streams before starting navigation:
+
+```bash
+ros2 topic hz /scan
+ros2 topic hz /odom
+ros2 topic echo /clock --once
+ros2 run tf2_ros tf2_echo odom base_link
+```
+
+For the custom AMR, the LiDAR should publish at about 10 Hz and the odometry transform should update as the robot moves. Once SLAM is running, check `ros2 run tf2_ros tf2_echo map odom` as well. If scans arrive but TF lookups fail, verify the frame names and that the simulation nodes use the same clock. In the TurtleBot3 demo, use the robot's actual base frame if it differs from `base_link`.
+
 ## 1. Map the house with my robot (SLAM)
 
 ```bash
